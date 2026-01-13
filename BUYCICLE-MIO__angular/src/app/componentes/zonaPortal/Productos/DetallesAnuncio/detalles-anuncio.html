@@ -1,0 +1,96 @@
+<div class="container">
+    <div class="row">
+        @if(anuncio() === undefined){
+            <div class="col d-flex flex-column justify-content-center align-items-center mb-4">
+                <h5 class="text-center">Anuncio no encontrado</h5>
+                <p class="text-center text-muted">El anuncio que estás buscando no existe o ha sido eliminado.</p>
+            </div>
+        }
+        @else {
+            <!-- columna para mostrar imagenes del anuncio, informacion general, detalles...-->
+            <div class="col-8">
+
+                <div class="container">
+                    <div class="row">
+                        <div class="col p-3">
+                                <img [src]="anuncio()!.imagenes[posImagenSeleccionada()] || '/images/imagenes_anuncio_placeholder_2.png'" alt="Imagen anuncio" class="img-fluid mb-3" style="max-width: 100%;">
+                                <div class="d-flex flex-row justify-content-between align-items-center">
+                                    <!-- aqui tendras q mostrar las imagenes en grupos de 3 si hay mas de 4 -->
+                                    <i class="fa-solid fa-angle-left" [ngStyle]="{ cursor: posActualImagen() > 0 ? 'pointer' : 'default' }" (click)="RetrocederImagen()"></i>
+                                    @for(imagen of anuncio()!.imagenes.slice(posActualImagen(), posActualImagen() + 3); track $index)
+                                    {
+                                        <img [src]="imagen" alt="Imagen anuncio pequeña" class="img-fluid me-2 border rounded pe-2" style="max-width: 30%; cursor: pointer;" (click)="SeleccionarImagen(posActualImagen() + $index)">
+                                    }
+                                    <i class="fa-solid fa-angle-right" [ngStyle]="{ cursor: posActualImagen() < anuncio()!.imagenes.length - 1 ? 'pointer' : 'default' }" (click)="AvanzarImagen()"></i>
+                                </div>
+                        </div>
+                    </div>
+                    <div class="row p-3 mt-3">
+                        <div class="col">
+                            <h3><strong>Informacion general</strong></h3>
+                            <p><strong>Condición:</strong> {{anuncio()!.condicion}}</p>
+                            <p><strong>Marca:</strong> {{anuncio()!.marca}}</p>
+                            <p><strong>Modelo:</strong> {{anuncio()!.modelo}}</p>
+                            <p><strong>Color:</strong> {{anuncio()!.color}}</p>
+                            <p><strong>Año del modelo:</strong> {{anuncio()!.anioModelo}}</p>
+                            <p><strong>Fecha de compra:</strong> {{anuncio()!.fechaCompra | date:'shortDate'}}</p>
+                            <p><strong>Talla/Tamaño del cuadro:</strong> {{anuncio()!.talla}}</p>
+                            <p><strong>Material del cuadro:</strong> {{anuncio()!.materialCuadro}}</p>
+                            <p><strong>Tipo de cambio:</strong> {{anuncio()!.grupoCambio}}</p>                            
+                            <p><strong>Tipo de frenos:</strong> {{anuncio()!.tipoFreno}} - {{anuncio()!.modeloFrenos}}</p>                            
+                            <p><strong>Tipo de Ruedas:</strong> {{anuncio()!.tipoRuedas}} - {{anuncio()!.modeloRuedas}}</p>                            
+                        </div>
+                    </div>
+                </div>
+                @if(anuncio()!.detallesAdicionales){
+                    <div class="row p-3 mt-3">
+                        <div class="col">
+                            <h3><strong>Detalles del producto</strong></h3>
+                            <p>{{anuncio()!.detallesAdicionales}}</p>
+                        </div>
+                    </div>
+                }
+
+            </div>
+
+            <!-- columna para mostrar informacion del vendedor y botones de contacto -->
+            <div class="col-4">
+                <div class="card" style="box-shadow: 0 1px 6px 0 rgba(83, 83, 83, .15), 0 -1px 6px 0 rgba(83, 83, 83, .15);">
+                    <div class="card-body">
+                        <h6 class="card-subtitle mb-2 text-body-secondary">{{anuncio()!.marca}}</h6>
+                        <h5 class="card-title">{{anuncio()!.modelo}}</h5>
+                        <div class="d-flex flex-row justify-content-start align-items-center mb-3">
+                            <span class="badge bg-secondary me-2">{{anuncio()!.anioModelo}}</span>
+                            <span class="badge bg-secondary me-2">{{anuncio()!.talla}} cm</span>
+                            <span class="badge bg-secondary me-2">{{anuncio()!.grupoCambio}}</span>
+                        </div>
+                        <p class="card-text"><strong><h2>{{ anuncio()!.precioVenta}} €</h2></strong></p>
+                        <div class="d-flex flex-column justify-content-center align-items-start mb-3">
+                            <button class="btn btn-dark w-100 mb-2">Ver opciones de compra</button>
+                            <button class="btn btn-outline-secondary w-100"><i class="fa-solid fa-tag"></i> Hacer una oferta</button>
+                        </div>
+                        
+                        <hr>
+
+                        <div class="d-flex flex-row justify-content-between align-items-center m-3">
+                            <div>
+                                <img [src]="datosCliente()?.cuenta?.imagenAvatar || '/images/avatar_placeholder.png'" alt="Avatar Vendedor" class="img-fluid rounded-circle" style="max-width: 60px;">
+                            </div>
+                            <div class="d-flex flex-column justify-content-start align-items-start">
+                                <h6>Vendido por: {{datosCliente()!.nombre}} {{datosCliente()!.apellidos}}</h6>
+                                <p>{{datosCliente()!.direcciones[0].pais}},  {{datosCliente()!.direcciones[0].provincia.PRO}}</p>
+                                <p>Ultima actividad: hace ... dias</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline-dark w-100 mb-2"><i class="fa-solid fa-comment"></i> Contactar con el vendedor</button>
+                        <div class="d-flex flex-row justify-content-between rounded align-items-center mt-3" style="background-color: #E8F8F0;">
+                            <i class="fa-solid fa-shield-halved m-3"></i>
+                            <span style="color:darkgreen"><strong>Protección al comprador:</strong> El vendedor solo recibe el pago cuando hayas recibido y aprobado tu artículo</span>
+                        </div>
+                  </div>
+                </div>
+            </div>
+        }
+
+    </div>
+</div>

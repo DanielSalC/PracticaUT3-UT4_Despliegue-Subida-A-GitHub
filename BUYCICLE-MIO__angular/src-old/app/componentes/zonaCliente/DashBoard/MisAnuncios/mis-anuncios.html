@@ -1,0 +1,60 @@
+<div class="container">
+    <div class="row">
+        <div class="col d-flex flex-row justify-content-between align-items-center">
+
+<div class="d-flex flex-row justify-content-start">
+  <button (click)="cambiarEstado('Todos')" [class.btn-dark]="estadoActivo() === 'Todos'" class="btn btn-outline-secondary me-2" style="border-radius: 10px;">Todos</button>  
+  <button (click)="cambiarEstado('Activo')" [class.btn-dark]="estadoActivo() === 'Activo'" class="btn btn-outline-secondary me-2" style="border-radius: 10px;">Activo</button>  
+  <button (click)="cambiarEstado('Borradores')" [class.btn-dark]="estadoActivo() === 'Borradores'" class="btn btn-outline-secondary me-2" style="border-radius: 10px;">Borradores</button> 
+  <button (click)="cambiarEstado('En revisión')" [class.btn-dark]="estadoActivo() === 'En revisión'" class="btn btn-outline-secondary me-2" style="border-radius: 10px;">En revisión</button>  
+  <button (click)="cambiarEstado('Inactivo')" [class.btn-dark]="estadoActivo() === 'Inactivo'" class="btn btn-outline-secondary me-2" style="border-radius: 10px;">Inactivo</button> 
+  <button (click)="cambiarEstado('Vendido')" [class.btn-dark]="estadoActivo() === 'Vendido'" class="btn btn-outline-secondary me-2" style="border-radius: 10px;">Vendido</button>  
+</div>
+
+
+            <div class="d-flex flex-row justify-content-between align-items-center">
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Buscar..." aria-label="Buscar..." aria-describedby="button-search">
+                    <button class="btn btn-outline-secondary" type="button" id="button-search"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr>         
+
+        <!-- esto se muestra si el cliente no tiene anuncios aun creados-->    
+        <div class="row" [style.display]="!hayAnuncios() ? 'flex' : 'none'">
+            <div class="d-flex flex-column justify-content-center align-items-center mb-4">
+                <img src="/images/misAnuncios_comenzarVender.png" alt="No hay anuncios" class="img-fluid mb-3" style="max-width: 200px;">
+                <h5 class="text-center">Aún no tienes anuncios</h5>
+                <p class="text-center text-muted">Publica tu bicicleta, aumenta la visibilidad de tu anuncio y siguel el interés, todo en un solo lugar.</p>
+                <a class="btn btn-dark" [routerLink]="['/Cliente/CrearAnuncio']" routerLinkActive="router-link-active" >Empezar a vender</a>
+            </div>
+        </div>
+        <!-- -------------------------------------------------------------- -->
+
+        <!-- esto se muestra si el cliente tiene ya algunos anuncio creado -->
+<div class="row" [style.display]="getAnuncio(0) ? 'flex' : 'none'">  
+    <div class="col">
+        <app-mini-anuncio [anuncio]="getAnuncio(0)"></app-mini-anuncio>  
+    </div>
+</div>
+
+<div class="row" [style.display]="getAnuncio(1) ? 'flex' : 'none'">  
+    <div class="col">
+        <app-mini-anuncio [anuncio]="getAnuncio(1)"></app-mini-anuncio>  
+    </div>
+</div>
+
+<div class="row" [style.display]="getAnuncio(2) ? 'flex' : 'none'">  
+    <div class="col">
+        <app-mini-anuncio [anuncio]="getAnuncio(2)"></app-mini-anuncio>  
+    </div>
+</div>
+        <div class="d-flex flex-row justify-content-center">
+            <a class="btn btn-dark" [routerLink]="['/Cliente/CrearAnuncio']" routerLinkActive="router-link-active" >Seguir vendiendo</a>
+        </div>
+        <!-- -------------------------------------------------------------- -->
+
+
+</div>
